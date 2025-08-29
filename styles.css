@@ -1,0 +1,100 @@
+/* ===== Theme Vars ===== */
+:root{
+  --bg:#0b0b0e; --fg:#fff; --muted:#b8b8c7; --card:#151524; --pill:#232347;
+  --accent:#ff3399; --ok:#34d399; --warn:#f59e0b; --danger:#ef4444;
+}
+.theme-neon{--bg:#0b0b0e;--card:#141428;--pill:#232347;--accent:#ff3399}
+.theme-tropical{--bg:#071a17;--card:#0e2a26;--pill:#154238;--accent:#2dd4bf}
+.theme-gold{--bg:#0f0f0f;--card:#1b160e;--pill:#2a2315;--accent:#f59e0b}
+
+/* ===== Base ===== */
+*{box-sizing:border-box}
+html,body{height:100%;}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:ui-rounded,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;overflow:hidden}
+.hidden{display:none}
+h1,h2{margin:8px 0 16px}
+h2{text-align:center;font-size:22px}
+.center{text-align:center}
+.sub{opacity:.85;text-align:center;margin:8px 0 16px}
+
+/* Pages (true paged app) */
+.page{position:fixed;inset:0;display:none;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:8px;padding:14px;overflow:auto;-webkit-overflow-scrolling:touch;background:linear-gradient(180deg, rgba(0,0,0,.35), rgba(0,0,0,.65)), radial-gradient(1200px 400px at 50% -10%, #ffffff09, transparent), var(--bg);}
+.page.active{display:flex;animation:fadeIn .35s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* Topbar */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px;position:sticky;top:0;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,0));backdrop-filter:blur(8px);z-index:5}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700}
+.logo-sm{width:28px;height:28px;border-radius:8px;object-fit:contain}
+.icon-btn{font-size:18px;background:#ffffff10;border:1px solid #ffffff22;border-radius:10px;padding:8px 10px;color:#fff}
+.icon-btn:active{transform:scale(.98)}
+.chip{background:#ffffff12;padding:6px 10px;border-radius:999px;font-size:12px}
+
+/* Splash */
+.splash-inner{text-align:center;animation:pop .7s ease both;margin:auto}
+.logo-splash{width:140px;height:140px;object-fit:contain;margin-bottom:8px}
+.loader{width:54px;height:54px;border-radius:50%;border:4px solid #444;border-top-color:var(--accent);margin:10px auto 0;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pop{0%{transform:scale(.8);opacity:0}100%{transform:scale(1);opacity:1}}
+
+/* Inputs & Buttons */
+.players-input{display:flex;gap:8px}
+.players-input input{flex:1;padding:12px;border-radius:12px;border:none;background:#ffffff10;color:#fff}
+.primary,.ghost,.warn{padding:12px 16px;border-radius:12px;border:none}
+.primary{background:var(--accent);color:#000;font-weight:700}
+.ghost{background:#ffffff10;color:#fff;border:1px solid #ffffff22}
+.warn{background:#f97316;color:#000}
+.cta-row{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+
+.pill-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pill{padding:10px 12px;background:var(--pill);border-radius:999px;border:1px solid #ffffff1a}
+.pill .x{margin-left:6px;opacity:.7;cursor:pointer}
+
+/* Mode cards */
+.cards-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mode-card{background:linear-gradient(135deg,var(--card),#000);border:1px solid #ffffff12;border-radius:16px;padding:18px;font-size:18px;color:#fff}
+.mode-card.sel{outline:2px solid var(--accent)}
+
+/* Games grid */
+.games-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.game-card{display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--card),#000);border:1px solid #ffffff12;border-radius:16px;padding:18px;min-height:120px}
+.game-card.sel{outline:2px solid var(--accent)}
+.game-emoji{font-size:32px}
+.shot-hud{background:#ffffff12;border:1px solid #ffffff22;border-radius:10px;padding:8px 10px;margin:8px auto;max-width:260px;text-align:center}
+
+/* Card 3D */
+.card-3d{width:100%;max-width:420px;height:180px;margin:16px auto;perspective:1000px;cursor:pointer}
+.card-3d .card-face{position:relative;width:100%;height:100%;border-radius:16px;border:1px solid #ffffff1a;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,var(--card),#0a0a14);backface-visibility:hidden;transition:transform .6s;padding:14px;text-align:center}
+.card-3d .back{position:absolute;inset:0;transform:rotateY(-180deg)}
+.card-3d.flipped .front{transform:rotateY(180deg)}
+.card-3d.flipped .back{transform:rotateY(0)}
+
+/* Purple Deck */
+.deck-area{display:flex;flex-direction:column;align-items:center;gap:12px}
+.deck{width:64px;height:96px;border-radius:10px;border:2px dashed #ffffff33;display:flex;align-items:center;justify-content:center;opacity:.8}
+.table-cards{height:120px;display:flex;align-items:center;justify-content:center}
+.playing-card{width:120px;height:180px;perspective:1000px}
+.pc-face{position:relative;width:100%;height:100%;border-radius:14px;background:linear-gradient(180deg,#f0f0f0,#d8d8d8);border:1px solid #00000033;backface-visibility:hidden;display:flex;align-items:center;justify-content:center;font-size:28px;color:#111}
+.pc-face.back{transform:rotateY(-180deg);background:#fff}
+.playing-card.flip .front{transform:rotateY(180deg)}
+.playing-card.flip .back{transform:rotateY(0)}
+
+/* Bottle */
+.bottle-zone{display:flex;align-items:center;justify-content:center;height:220px}
+.bottle{font-size:64px;transition:transform 1s cubic-bezier(.2,.6,.2,1)}
+
+/* RPS */
+.rps-row{display:flex;gap:14px;justify-content:center}
+.rps{font-size:42px;background:#ffffff10;border:1px solid #ffffff22;border-radius:16px;padding:10px 16px}
+
+/* Quiz */
+.big-text{background:#ffffff0f;border:1px solid #ffffff1a;border-radius:16px;padding:16px;text-align:center;min-height:80px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.choices button{background:#ffffff10;border:1px solid #ffffff22;border-radius:12px;padding:12px;color:#fff}
+
+/* Results */
+.results{display:grid;gap:10px;margin-top:12px}
+.results .row{display:flex;justify-content:space-between;background:#ffffff0f;border:1px solid #ffffff1a;border-radius:12px;padding:10px}
+
+/* Confetti */
+.confetti{position:fixed;pointer-events:none;inset:0}

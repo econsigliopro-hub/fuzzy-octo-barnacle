@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Les Vrais Noobs 🔥</title>
+  <meta name="theme-color" content="#0b0b0e" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="favicon.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="theme-neon">
+  <!-- Splash -->
+  <div id="page-splash" class="page active center splash">
+    <div class="splash-inner">
+      <img src="logo.png" class="logo-splash" alt="logo" />
+      <h1>Les Vrais Noobs</h1>
+      <p>🔥 Party Game</p>
+      <div class="loader"></div>
+    </div>
+  </div>
+
+  <!-- Players -->
+  <div id="page-players" class="page center">
+    <header class="topbar">
+      <div class="brand"><img src="logo.png" class="logo-sm"/><span>Les Vrais Noobs</span></div>
+      <button id="btnTheme" class="icon-btn" title="Thème">✨</button>
+    </header>
+    <h2>Ajoute les joueurs</h2>
+    <div class="players-input">
+      <input id="playerName" type="text" placeholder="Pseudo…" maxlength="14" />
+      <input id="playerEmoji" type="text" placeholder="Emoji (ex: 😎)" maxlength="4" />
+      <button class="primary" id="btnAddPlayer">Ajouter</button>
+    </div>
+    <div id="playersList" class="pill-list"></div>
+    <div class="cta-row">
+      <button id="btnClearPlayers" class="ghost">Tout effacer</button>
+      <button id="to-modes" class="primary">Continuer ➜</button>
+    </div>
+  </div>
+
+  <!-- Modes -->
+  <div id="page-modes" class="page center">
+    <header class="topbar">
+      <button class="icon-btn" data-back="players">◀️</button>
+      <div class="brand"><img src="logo.png" class="logo-sm"/><span>Ambiance</span></div>
+      <button id="btnHome" class="icon-btn">🏠</button>
+    </header>
+    <h2>Choisis l'ambiance</h2>
+    <p class="sub">Selon la vibe de la soirée 😉</p>
+    <div class="cards-grid">
+      <button class="mode-card" data-mode="soft">🌟 Soft</button>
+      <button class="mode-card" data-mode="hot">🔥 Hot</button>
+      <button class="mode-card" data-mode="spicy">🌶️ Spicy</button>
+      <button class="mode-card" data-mode="ultra">💥 Ultra</button>
+    </div>
+    <div class="cta-row">
+      <button class="ghost" data-back="players">◀️ Retour</button>
+      <button class="primary" id="to-games" disabled>Continuer ➜</button>
+    </div>
+  </div>
+
+  <!-- Games -->
+  <div id="page-games" class="page">
+    <header class="topbar">
+      <button class="icon-btn" data-back="modes">◀️</button>
+      <div class="brand"><img src="logo.png" class="logo-sm"/><span>Mini‑jeux</span></div>
+      <button id="btnTheme2" class="icon-btn">✨</button>
+    </header>
+    <div id="shotTimerHud" class="shot-hud hidden">⏱️ Shot Time bientôt…</div>
+    <div id="gamesGrid" class="games-grid"></div>
+    <div class="cta-row">
+      <button id="btnEndGame" class="warn">Terminer la partie</button>
+    </div>
+  </div>
+
+  <!-- Action/Vérité -->
+  <div id="page-td" class="page">
+    <header class="topbar">
+      <button class="icon-btn" data-back="games">◀️</button>
+      <div class="brand"><span>Action / Vérité</span></div>
+      <span id="turnHud" class="chip"></span>
+    </header>
+    <div class="card-3d" id="tdCard">
+      <div class="card-face front">Clique pour tirer</div>
+      <div class="card-face back" id="tdText"></div>
+    </div>
+    <div class="cta-row">
+      <button id="btnRefuseTD" class="warn">Refuser</button>
+      <button id="btnNextTD" class="primary">Tirer ➜</button>
+    </div>
+  </div>
+
+  <!-- Purple -->
+  <div id="page-purple" class="page">
+    <header class="topbar">
+      <button class="icon-btn" data-back="games">◀️</button>
+      <div class="brand"><span>Purple</span></div>
+      <span class="chip" id="scoreHud"></span>
+    </header>
+    <p class="sub center">Devine Rouge ou Noir. Le paquet est mélangé.</p>
+    <div class="rb-picker">
+      <button class="pill" data-rb="red">🔴 Rouge</button>
+      <button class="pill" data-rb="black">⚫ Noir</button>
+    </div>
+    <div class="deck-area">
+      <div id="purpleDeck" class="deck">Paquet</div>
+      <div class="table-cards">
+        <div class="playing-card" id="purpleCard">
+          <div class="pc-face front">?</div>
+          <div class="pc-face back" id="purpleCardBack"></div>
+        </div>
+      </div>
+    </div>
+    <div class="cta-row">
+      <button class="primary" id="btnDrawPurple" disabled>Tirer</button>
+    </div>
+  </div>
+
+  <!-- RPS -->
+  <div id="page-rps" class="page center">
+    <header class="topbar">
+      <button class="icon-btn" data-back="games">◀️</button>
+      <div class="brand"><span>Pierre‑Feuille‑Ciseaux</span></div>
+    </header>
+    <div class="rps-row">
+      <button class="rps" data-move="rock">✊</button>
+      <button class="rps" data-move="paper">✋</button>
+      <button class="rps" data-move="scissors">✌️</button>
+    </div>
+    <div id="rpsResult" class="sub center"></div>
+  </div>
+
+  <!-- Bottle -->
+  <div id="page-bottle" class="page center">
+    <header class="topbar">
+      <button class="icon-btn" data-back="games">◀️</button>
+      <div class="brand"><span>Bouteille</span></div>
+    </header>
+    <div class="bottle-zone">
+      <div id="bottle" class="bottle">🍾</div>
+    </div>
+    <div class="cta-row">
+      <button class="primary" id="btnSpin">Tourner</button>
+    </div>
+  </div>
+
+  <!-- Who -->
+  <div id="page-who" class="page center">
+    <header class="topbar">
+      <button class="icon-btn" data-back="games">◀️</button>
+      <div class="brand"><span>Qui pourrait…</span></div>
+    </header>
+    <div id="whoText" class="big-text">Clique pour une carte</div>
+    <div class="cta-row">
+      <button class="primary" id="btnNextWho">Tirer ➜</button>
+    </div>
+  </div>
+
+  <!-- Quiz -->
+  <div id="page-quiz" class="page">
+    <header class="topbar">
+      <button class="icon-btn" data-back="games">◀️</button>
+      <div class="brand"><span>Quiz d’équipe</span></div>
+    </header>
+    <div id="quizQ" class="big-text"></div>
+    <div id="quizChoices" class="choices"></div>
+    <div class="cta-row">
+      <button class="primary" id="btnNextQuiz">Question suivante</button>
+    </div>
+  </div>
+
+  <!-- Results -->
+  <div id="page-results" class="page">
+    <header class="topbar center">
+      <div class="brand"><span>Résultats 🏆</span></div>
+    </header>
+    <div id="resultsBoard" class="results"></div>
+    <div class="cta-row">
+      <button class="primary" id="btnRestart">Rejouer</button>
+    </div>
+  </div>
+
+  <canvas id="confetti" class="confetti"></canvas>
+  <script src="app.js"></script>
+</body>
+</html>
